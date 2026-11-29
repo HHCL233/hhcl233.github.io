@@ -6,10 +6,8 @@ import Link from './components/Link.vue'
 import Sh from './components/Sh.vue'
 import Loading from './components/Loading.vue'
 
-const elementStore = useElementStore()
 const pages = ref(-1)
 const mouseTipCss = ref<CSSProperties>({})
-const boundElements = new WeakSet<HTMLElement>()
 const isTicking = ref(false)
 const mouseenterElement = ref<HTMLElement | null>(null)
 
@@ -33,29 +31,6 @@ const mousemove = (e: MouseEvent) => {
     isTicking.value = false
   })
 }
-
-watch(
-  () => elementStore.elements,
-  (newVal) => {
-    newVal.forEach((value) => {
-      if (!boundElements.has(value)) {
-        value.addEventListener('mouseenter', (e: MouseEvent) => {
-          const rect = value.getBoundingClientRect()
-          mouseTipCss.value['--width'] = `${rect.width + 32}px`
-          mouseTipCss.value['--height'] = `${rect.height + 32}px`
-          mouseenterElement.value = value
-        })
-        value.addEventListener('mouseleave', (e: MouseEvent) => {
-          mouseTipCss.value['--width'] = '36px'
-          mouseTipCss.value['--height'] = '36px'
-          mouseenterElement.value = null
-        })
-        boundElements.add(value)
-      }
-    })
-  },
-  { deep: true },
-)
 </script>
 
 <template>
@@ -106,21 +81,25 @@ watch(
 .mouse-tip-1 {
   border-left: solid aqua 4px;
   border-top: solid aqua 4px;
+  border-radius: 10px 0 0 0;
 }
 
 .mouse-tip-2 {
   border-right: solid aqua 4px;
   border-top: solid aqua 4px;
+  border-radius: 0 10px 0 0;
 }
 
 .mouse-tip-3 {
   border-left: solid aqua 4px;
   border-bottom: solid aqua 4px;
+  border-radius: 0 0 0 10px;
 }
 
 .mouse-tip-4 {
   border-right: solid aqua 4px;
   border-bottom: solid aqua 4px;
+  border-radius: 0 0 10px 0;
 }
 
 .v-enter-from {

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref, type CSSProperties } from 'vue'
+import { ref, type CSSProperties } from 'vue'
 import Card from './Link/Card.vue'
 import linkConfig from '../assets/link/config.json'
-import { useElementStore } from '@/stores/element'
 
 const isTicking = ref(false)
 const linkRef = ref<HTMLDivElement | null>(null)
@@ -13,8 +12,6 @@ const cardLength = ref(linkConfig.length)
 const cardRandomCSS = ref(
   Array.from({ length: cardLength.value }, (_, i) => [Math.random() * 80, Math.random() * 80]),
 )
-const domArray = ref<Array<HTMLElement>>([])
-const elementStore = useElementStore()
 
 const onMousemove = (e: MouseEvent) => {
   if (isTicking.value) return
@@ -38,10 +35,6 @@ const onMousemove = (e: MouseEvent) => {
 }
 
 const emit = defineEmits(['go'])
-
-onMounted(() => {
-  elementStore.addElement(domArray.value)
-})
 </script>
 <template>
   <div id="link" ref="linkRef" @mousemove="onMousemove">
@@ -61,18 +54,7 @@ onMounted(() => {
       }"
     />
     <p class="link-title" :style="contentCSS">MyFriends</p>
-    <button
-      class="link-button"
-      :style="buttonCSS"
-      @click="emit('go')"
-      :ref="
-        (el) => {
-          if (el && !domArray.includes(el as HTMLElement)) domArray.push(el as HTMLElement)
-        }
-      "
-    >
-      Next!
-    </button>
+    <button class="link-button" :style="buttonCSS" @click="emit('go')">Next!</button>
   </div>
 </template>
 <style scoped>

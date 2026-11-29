@@ -1,18 +1,18 @@
 [
   {
     "name": "Lonely",
-    "avatar": "/new-home/img/lonely.svg",
-    "background": "/new-home/img/lonely.svg",
+    "avatar": "/img/lonely.svg",
+    "background": "/img/lonely.svg",
     "url": "https://v0id.ink/",
     "urlName": "个人主页",
     "content": ""
   },
   {
     "name": "lanying's blog",
-    "avatar": "https://blog.yufurry.cn/images/favicon-100×100.png",
-    "background": "https://blog.yufurry.cn/images/favicon-100×100.png",
+    "avatar": "https://blog.yufurry.cn/images/favicon.png",
+    "background": "https://blog.yufurry.cn/images/favicon.png",
     "url": "https://blog.yufurry.cn/",
     "urlName": "个人主页",
-    "content": "一只青苹果小狼~"
+    "content": "Awoo~"
   }
 ]

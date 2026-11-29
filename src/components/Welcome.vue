@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import { useElementStore } from '@/stores/element'
 import { openNewPage } from '@/utils/open'
 import { onMounted, ref, type CSSProperties } from 'vue'
 
 const textCSS = ref<CSSProperties>({})
 const welcomeCSS = ref<CSSProperties>({})
 const welcomeRef = ref<HTMLDivElement | null>(null)
-const welcomeButtonRef = ref<HTMLButtonElement | null>(null)
-const welcomeButtonRef1 = ref<HTMLButtonElement | null>(null)
 const welcomeButtonShow = ref(false)
 const isTicking = ref(false)
-const elementStore = useElementStore()
 
 const onMousemove = (e: MouseEvent) => {
   if (isTicking.value) return
@@ -30,21 +26,11 @@ const onMousemove = (e: MouseEvent) => {
   })
 }
 
-const onMouseleave = (e: MouseEvent) => {
-  if (!welcomeRef.value) return
-  textCSS.value['transform'] = `translate(${0}px, ${0}px)`
-}
-
 const onTextMouseenter = (e: MouseEvent) => {
   welcomeButtonShow.value = true
 }
 
 const emit = defineEmits(['go'])
-
-onMounted(() => {
-  if (!welcomeButtonRef.value || !welcomeButtonRef1.value) return
-  elementStore.addElement([welcomeButtonRef.value, welcomeButtonRef1.value])
-})
 </script>
 
 <template>
